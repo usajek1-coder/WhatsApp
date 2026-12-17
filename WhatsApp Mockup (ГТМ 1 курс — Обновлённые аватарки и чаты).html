@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b141a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WhatsApp" />
+  <title>WhatsApp</title>
+  <!-- Встроенная SVG-иконка WhatsApp для ярлыка на главном экране Android / iOS -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2325D366'/%3E%3Cpath fill='%23fff' d='M50 20c-16.5 0-30 13.5-30 30 0 5.3 1.4 10.4 4 14.9L20 80l15.6-4.1C40 78.6 44.9 80 50 80c16.5 0 30-13.5 30-30S66.5 20 50 20zm0 54c-4.7 0-9.2-1.3-13.2-3.7l-.9-.6-9.3 2.4 2.5-9-.6-.9C26 58.2 24.7 54.2 24.7 50 24.7 36 36 24.7 50 24.7S75.3 36 75.3 50 64 74 50 74zm13.8-18.8c-.8-.4-4.5-2.2-5.2-2.5-.7-.3-1.2-.4-1.7.4-.5.8-1.9 2.5-2.4 3-.4.5-.9.6-1.7.2-.8-.4-3.2-1.2-6.1-3.8-2.3-2-3.8-4.5-4.2-5.3-.4-.8 0-1.2.3-1.6.3-.3.8-.9 1.1-1.3.4-.4.5-.8.8-1.3.3-.5.1-.9 0-1.3-.2-.4-1.7-4.1-2.3-5.6-.6-1.5-1.2-1.3-1.7-1.3h-1.4c-.5 0-1.3.2-2 .9-.7.8-2.6 2.5-2.6 6.2s2.7 7.2 3 7.7c.4.5 5.2 8 12.7 11.2 1.8.8 3.2 1.2 4.2 1.6 1.8.6 3.4.5 4.7.3 1.4-.2 4.5-1.8 5.1-3.6.6-1.8.6-3.3.4-3.6-.1-.3-.6-.5-1.4-.9z'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2325D366'/%3E%3Cpath fill='%23fff' d='M50 20c-16.5 0-30 13.5-30 30 0 5.3 1.4 10.4 4 14.9L20 80l15.6-4.1C40 78.6 44.9 80 50 80c16.5 0 30-13.5 30-30S66.5 20 50 20zm0 54c-4.7 0-9.2-1.3-13.2-3.7l-.9-.6-9.3 2.4 2.5-9-.6-.9C26 58.2 24.7 54.2 24.7 50 24.7 36 36 24.7 50 24.7S75.3 36 75.3 50 64 74 50 74zm13.8-18.8c-.8-.4-4.5-2.2-5.2-2.5-.7-.3-1.2-.4-1.7.4-.5.8-1.9 2.5-2.4 3-.4.5-.9.6-1.7.2-.8-.4-3.2-1.2-6.1-3.8-2.3-2-3.8-4.5-4.2-5.3-.4-.8 0-1.2.3-1.6.3-.3.8-.9 1.1-1.3.4-.4.5-.8.8-1.3.3-.5.1-.9 0-1.3-.2-.4-1.7-4.1-2.3-5.6-.6-1.5-1.2-1.3-1.7-1.3h-1.4c-.5 0-1.3.2-2 .9-.7.8-2.6 2.5-2.6 6.2s2.7 7.2 3 7.7c.4.5 5.2 8 12.7 11.2 1.8.8 3.2 1.2 4.2 1.6 1.8.6 3.4.5 4.7.3 1.4-.2 4.5-1.8 5.1-3.6.6-1.8.6-3.3.4-3.6-.1-.3-.6-.5-1.4-.9z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b141a;
+      --header-bg: #0b141a;
+      --search-bg: #232d36;
+      --chip-active-bg: #103529;
+      --chip-active-text: #d9fdd3;
+      --text: #e9edef;
+      --text-muted: #8696a0;
+      --green: #21c063;
+      --tick-blue: #53bdeb;
+      --bubble-in: #202c33;
+      --bubble-out: #005c4b;
+      --pin-bar: #162026;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform;
+    }
+
+    .screen-list {
+      z-index: 1;
+      transform: translateX(0);
+    }
+
+    .screen-list.pushed {
+      transform: translateX(-22%);
+    }
+
+    .screen-chat {
+      z-index: 2;
+      transform: translateX(100%);
+    }
+
+    .screen-chat.open {
+      transform: translateX(0);
+    }
+
+    .screen-chat.pushed {
+      transform: translateX(-22%);
+    }
+
+    .screen-info {
+      z-index: 3;
+      transform: translateX(100%);
+      background: #0b141a;
+    }
+
+    .screen-info.open {
+      transform: translateX(0);
+    }
+
+    /* ===== ЭКРАН 1: СПИСОК ЧАТОВ ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px;
+      background: var(--header-bg);
+    }
+
+    .wa-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #e9edef;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .search-wrap {
+      padding: 6px 12px 10px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      border-radius: 22px;
+      background: var(--search-bg);
+      padding: 0 16px;
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    .chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 18px;
+      background: #1b242a;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: transparent;
+    }
+
+    .chip .chip-count {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 92px;
+      scrollbar-width: none;
+    }
+    .chat-list::-webkit-scrollbar { display: none; }
+
+    .archive-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 20px;
+      color: var(--text-muted);
+      font-size: 15.5px;
+      font-weight: 500;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      cursor: default;
+    }
+
+    .chat-item.clickable {
+      cursor: pointer;
+    }
+
+    .chat-item.clickable:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #2a3942;
+      color: #8696a0;
+      position: relative;
+      font-weight: 700;
+    }
+
+    .avatar-gtm {
+      background: #0e2433;
+      border: none;
+      padding: 0;
+    }
+    .avatar-gtm img,
+    .avatar-gtm svg,
+    .avatar-custom img,
+    .avatar-custom svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-schedule {
+      background: #ffffff;
+      color: #111827;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 6.2px;
+      line-height: 1.18;
+      font-weight: 700;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+    }
+
+    .avatar-man {
+      background: radial-gradient(circle at 50% 35%, #cbd5e1 16%, #111827 55%);
+    }
+
+    .avatar-kz {
+      background: #00afca;
+      color: #fec50c;
+      font-size: 20px;
+    }
+
+    .avatar-schedule {
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 7px;
+      line-height: 1.15;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .avatar-guys {
+      background: linear-gradient(160deg, #b89f8d, #5b4636);
+    }
+
+    .avatar-black {
+      background: #050505;
+      border: 1px solid #1e293b;
+    }
+
+    .avatar-wa {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .chat-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .chat-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chat-time.unread {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .chat-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-preview {
+      font-size: 14px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    .unread-badge {
+      min-width: 21px;
+      height: 21px;
+      border-radius: 11px;
+      background: var(--green);
+      color: #0b141a;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    .at-icon {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    /* Плавающие кнопки */
+    .fab-meta {
+      position: absolute;
+      right: 22px;
+      bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #232d36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    .meta-ring {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: conic-gradient(#2563eb, #a855f7, #ec4899, #38bdf8, #2563eb);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .meta-ring::after {
+      content: "";
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #232d36;
+    }
+
+    .fab-new {
+      position: absolute;
+      right: 16px;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--green);
+      color: #0b141a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      z-index: 4;
+    }
+
+    /* Нижняя навигация */
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      min-height: 68px;
+      background: #0b141a;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 5;
+      padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #e9edef;
+      width: 25%;
+    }
+
+    .nav-pill {
+      position: relative;
+      width: 58px;
+      height: 30px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item.active .nav-pill {
+      background: var(--chip-active-bg);
+      color: #d9fdd3;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -2px;
+      right: 10px;
+      background: var(--green);
+      color: #0b141a;
+      font-size: 10.5px;
+      font-weight: 700;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .nav-dot {
+      position: absolute;
+      top: 2px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* ===== ЭКРАН 2: ЧАТ "ГТМ 1 КУРС" ===== */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px 4px;
+      background: #0b141a;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #e9edef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+
+    .chat-header-avatar {
+      width: 38px;
+      height: 38px;
+      font-size: 7px;
+    }
+
+    .chat-header-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .chat-header-title {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-header-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-right: 6px;
+      color: #e9edef;
+    }
+
+    .pin-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--pin-bar);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 13.5px;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .pin-banner-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .pin-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: #d8dee4;
+      border: 1px solid rgba(255,255,255,0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3px;
+    }
+
+    .pin-thumb-line {
+      height: 2px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 14px;
+      background-color: #0b141a;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.025) 1.5px, transparent 1.5px);
+      background-size: 38px 38px, 64px 64px;
+      background-position: 0 0, 19px 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .msg-row.out {
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .sender-mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #7c3aed;
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 2px;
+    }
+
+    .bubble {
+      position: relative;
+      border-radius: 12px;
+      padding: 6px 8px;
+      max-width: 78%;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.3);
+    }
+
+    .bubble-in {
+      background: var(--bubble-in);
+      border-top-left-radius: 2px;
+    }
+
+    .bubble-out {
+      background: var(--bubble-out);
+      border-top-right-radius: 2px;
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+
+    .sender-name {
+      color: #f97316;
+      font-weight: 500;
+    }
+
+    .sender-phone {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .bubble-text {
+      font-size: 15px;
+      line-height: 1.35;
+      color: #e9edef;
+      padding: 2px 2px 4px;
+    }
+
+    .msg-time {
+      font-size: 11px;
+      color: rgba(233, 237, 239, 0.68);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      float: right;
+      margin: 4px 0 -2px 10px;
+    }
+
+    .msg-time-overlay {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 11px;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.42);
+      padding: 1px 6px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .forward-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(11, 20, 26, 0.72);
+      color: #e9edef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Иллюстрации фото из чата */
+    .photo-card {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    .photo-bus-card {
+      background: linear-gradient(160deg, #b89f82 0%, #c8b093 100%);
+      padding: 0 10px 14px;
+    }
+    .bus-card-inner {
+      background: linear-gradient(180deg, #74b92e 0%, #3d9a3e 100%);
+      border-radius: 0 0 12px 12px;
+      padding: 10px 12px 12px;
+      color: #0b2610;
+      font-size: 10px;
+      line-height: 1.3;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    .bus-card-num {
+      font-size: 14px;
+      font-weight: 800;
+      color: #07200b;
+      margin: 5px 0;
+      letter-spacing: 0.4px;
+    }
+
+    .photo-slide {
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      position: relative;
+    }
+    .slide-monitor {
+      background: linear-gradient(135deg, #2563eb 0%, #93c5fd 55%, #dbeafe 100%);
+      border-radius: 4px;
+      padding: 8px;
+      color: #0f172a;
+      border: 4px solid #1e293b;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .slide-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      background: #1d4ed8;
+      padding: 2px 4px;
+      border-radius: 2px;
+      margin-bottom: 4px;
+    }
+    .slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5px;
+      background: rgba(255,255,255,0.85);
+    }
+    .slide-table th, .slide-table td {
+      border: 0.5px solid #64748b;
+      padding: 2px 3px;
+      text-align: left;
+    }
+    .slide-lg {
+      text-align: center;
+      font-size: 7px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+
+    .photo-chloroplast {
+      background: linear-gradient(180deg, #b8b2b6 0%, #e4d9d5 50%, #c8c0c4 100%);
+      padding: 10px 10px 26px;
+      color: #1f2937;
+      text-align: center;
+    }
+    .chloro-title {
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .chloro-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-style: italic;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    .chloro-diagram {
+      margin: 4px auto;
+      width: 170px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #d9f99d 0%, #a3e635 45%, #4d7c0f 85%, #365314 100%);
+      border: 4px solid #65a30d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.25);
+    }
+    .granum {
+      width: 18px;
+      height: 36px;
+      background: repeating-linear-gradient(180deg, #bef264 0px, #bef264 4px, #3f6212 4px, #3f6212 6px);
+      border-radius: 3px;
+    }
+
+    /* Нижняя панель ввода */
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .input-pill {
+      flex: 1;
+      height: 46px;
+      border-radius: 23px;
+      background: #202c33;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 14px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .input-placeholder {
+      flex: 1;
+    }
+
+    .mic-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #0b141a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ===== ЭКРАН 3: ИНФОРМАЦИЯ О ГРУППЕ ===== */
+    .info-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px 4px;
+      background: #0b141a;
+      min-height: 56px;
+      flex-shrink: 0;
+    }
+
+    .info-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .info-compact-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      min-width: 0;
+    }
+
+    .info-compact-head.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .info-compact-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .info-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #e9edef;
+      padding-right: 4px;
+    }
+
+    .info-scroll {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+    .info-scroll::-webkit-scrollbar { display: none; }
+
+    .info-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 16px 16px;
+      text-align: center;
+    }
+
+    .info-avatar-lg {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0e2433;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+
+    .info-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .info-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .info-add-desc {
+      font-size: 15px;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .info-actions-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+
+    .info-action-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      width: 68px;
+    }
+
+    .info-action-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1f2c34;
+      color: #e9edef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Вкладки Участники / Медиафайлы / Настройки */
+    .info-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 8;
+      display: flex;
+      background: #0b141a;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 12px;
+    }
+
+    .info-tab {
+      flex: 1;
+      text-align: center;
+      padding: 13px 4px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .info-tab.active {
+      color: #ffffff;
+    }
+
+    .info-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--green);
+    }
+
+    .info-section {
+      padding: 14px 16px;
+      border-bottom: 8px solid #060b0f;
+    }
+
+    .info-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 0;
+    }
+
+    .info-green-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #0b141a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-row-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .info-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .info-row-title {
+      font-size: 15.5px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .info-row-title.green {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .info-row-title.red {
+      color: #f15c6d;
+    }
+
+    .info-row-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .info-row-sub.green {
+      color: var(--green);
+    }
+
+    .info-phone-right {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .admin-badge {
+      background: #103529;
+      color: #21c063;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .p-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      background: #2a3942;
+      overflow: hidden;
+    }
+
+    .info-green-link {
+      padding: 12px 0 6px 56px;
+      font-size: 15px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* Горизонтальная лента медиафайлов */
+    .media-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 8px 0 14px;
+    }
+    .media-strip::-webkit-scrollbar { display: none; }
+
+    .media-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 9px;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .media-thumb-ny {
+      background: linear-gradient(155deg, #991b1b, #dc2626, #7f1d1d);
+      color: #fef08a;
+      border: 1px solid #f59e0b;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .info-settings-label {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .info-icon-slot {
+      width: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .wa-toggle {
+      width: 46px;
+      height: 26px;
+      border-radius: 13px;
+      border: 2px solid #8696a0;
+      background: transparent;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .wa-toggle::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #8696a0;
+      top: 4px;
+      left: 4px;
+    }
+
+    svg { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ==================== ЭКРАН 1: СПИСОК ЧАТОВ ==================== -->
+    <div class="screen screen-list" id="screenList">
+      <div class="top-bar">
+        <div class="wa-title">WhatsApp</div>
+        <div class="top-actions">
+          <button class="icon-btn" aria-label="Камера">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Меню">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <span>Запрос для Meta AI или поиска</span>
+        </div>
+      </div>
+
+      <div class="chips">
+        <div class="chip active">Все</div>
+        <div class="chip">Непрочитанное <span class="chip-count">7</span></div>
+        <div class="chip">Избранное</div>
+        <div class="chip">Группы <span class="chip-count">4</span></div>
+      </div>
+
+      <div class="chat-list">
+        <div class="archive-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+            <rect x="1" y="3" width="22" height="5"></rect>
+            <line x1="10" y1="12" x2="14" y2="12"></line>
+          </svg>
+          <span>В архиве</span>
+        </div>
+
+        <!-- 1. ГТМ 1 курс (ЕДИНСТВЕННЫЙ РАБОЧИЙ ЧАТ) -->
+        <div class="chat-item clickable" id="openGtmChat">
+          <div class="avatar avatar-gtm gtm-avatar-slot"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">ГТМ 1 курс</div>
+              <div class="chat-time">12:31</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">~ 🇩🇪: <span>🖼</span> Фото</div>
+              <div class="chat-meta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(35deg);">
+                  <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6h2v-6h5v-2l-2-2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Заметки -->
+        <div class="chat-item">
+          <div class="avatar avatar-custom" data-avatar="notes.jpg" data-fallback="notes"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Заметки</div>
+              <div class="chat-time">15.12.2026</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l3 3 7-7"/><path d="M7 9.5l3 3 7-7"/></svg>
+                Вы: Привет, ты опотный кодер на язык...
+              </div>
+              <div class="chat-meta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(35deg);">
+                  <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6h2v-6h5v-2l-2-2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Мансур -->
+        <div class="chat-item">
+          <div class="avatar avatar-man">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#0f172a">
+              <circle cx="12" cy="8" r="4" fill="#cbd5e1"></circle>
+              <path d="M5 20c0-4 3-7 7-7s7 3 7 7" fill="#1e293b"></path>
+            </svg>
+          </div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Мансур</div>
+              <div class="chat-time">21:02</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#8696a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l3 3 7-7"/><path d="M7 9.5l3 3 7-7"/></svg>
+                Да норм
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Жас сарбаз Политех 2026-2027 -->
+        <div class="chat-item">
+          <div class="avatar avatar-custom" data-avatar="kz.jpg" data-fallback="kz"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Жас сарбаз Политех 2026-2027</div>
+              <div class="chat-time unread">21:02</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">~ .: Ютуб?</div>
+              <div class="chat-meta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+                <span class="at-icon">@</span>
+                <span class="unread-badge">197</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Группа без куратора -->
+        <div class="chat-item">
+          <div class="avatar avatar-custom avatar-schedule" data-avatar="schedule.jpg" data-fallback="schedule"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Группа без куратора</div>
+              <div class="chat-time unread">18:13</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">
+                ~ Timka:
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#21c063"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>
+                Голосовое сообщение (0:06)
+              </div>
+              <div class="chat-meta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <line x1="2" y1="2" x2="22" y2="22"></line>
+                </svg>
+                <span class="unread-badge">19</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Пацаны -->
+        <div class="chat-item">
+          <div class="avatar avatar-custom" data-avatar="boys.jpg" data-fallback="boys"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Пацаны</div>
+              <div class="chat-time">17:55</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l3 3 7-7"/><path d="M7 9.5l3 3 7-7"/></svg>
+                Вы: Какой цвет у пакета?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Ярик Новый Номер -->
+        <div class="chat-item">
+          <div class="avatar avatar-black"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Ярик Новый Номер</div>
+              <div class="chat-time">16:13</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">У них голос один</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. WhatsApp -->
+        <div class="chat-item">
+          <div class="avatar avatar-wa">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.1c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.22-4.96-4.42-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+          </div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">WhatsApp</div>
+              <div class="chat-time unread">Вчера</div>
+            </div>
+            <div class="chat-bottom">
+              <div class="chat-preview">Новинка! Получайте персонализирован...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Мама (слегка выглядывает внизу над панелью навигации) -->
+        <div class="chat-item">
+          <div class="avatar avatar-custom" data-avatar="boys.jpg" data-fallback="boys"></div>
+          <div class="chat-body">
+            <div class="chat-top">
+              <div class="chat-name">Мама</div>
+              <div class="chat-time">Вчера</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Плавающие кнопки -->
+      <div class="fab-meta"><div class="meta-ring"></div></div>
+      <div class="fab-new">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 9h-4v4h-2v-4H7V9h4V5h2v4h4v2z"/>
+        </svg>
+      </div>
+
+      <!-- Нижняя навигация -->
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <div class="nav-pill">
+            <span class="nav-badge">7</span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm6 5H7v-2h6v2z"/>
+            </svg>
+          </div>
+          <span>Чаты</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">
+            <span class="nav-dot"></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <span>Актуальное</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <span>Сообщества</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-pill">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <span>Звонки</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ЭКРАН 2: ЧАТ "ГТМ 1 КУРС" ==================== -->
+    <div class="screen screen-chat" id="screenChat">
+      <div class="chat-header">
+        <button class="back-btn" id="backToList" aria-label="Назад">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div class="avatar avatar-gtm chat-header-avatar gtm-avatar-slot" id="openInfoFromAvatar" style="cursor:pointer;"></div>
+        <div class="chat-header-info" id="openInfoFromTitle">
+          <div class="chat-header-title">ГТМ 1 курс</div>
+          <div class="chat-header-sub">Анастасия Александровна, Ермурат, Ку...</div>
+        </div>
+        <div class="chat-header-actions">
+          <div style="display:flex;align-items:center;gap:2px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="pin-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#8696a0" style="transform: rotate(35deg);">
+          <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5v6h2v-6h5v-2l-2-2z"/>
+        </svg>
+        <div class="pin-banner-text"><span>🖼</span> Фото</div>
+        <div class="pin-thumb">
+          <div class="pin-thumb-line"></div>
+          <div class="pin-thumb-line"></div>
+          <div class="pin-thumb-line"></div>
+          <div class="pin-thumb-line"></div>
+        </div>
+      </div>
+
+      <div class="messages-area" id="messagesArea">
+        <!-- 1. Входящее фото (карта Avtobys) с подписью (11:21) -->
+        <div class="msg-row">
+          <div class="sender-mini-avatar" style="visibility:hidden;"></div>
+          <div class="bubble bubble-in" style="max-width: 78%;">
+            <div class="photo-card photo-bus-card">
+              <div class="bus-card-inner">
+                Используя карту, вы соглашаетесь с условиями оферты на сайте avtobys.kz/rules<br>
+                Подробнее на сайте avtobys.kz и t.me/avtobyskz
+                <div class="bus-card-num">Call Center +7 7132 52 51 01</div>
+                <div style="text-align:right;font-weight:700;">08:00 - 19:00</div>
+              </div>
+            </div>
+            <div class="bubble-text">
+              Потеряшка, найдена в гардеробе,корпус 1, находится в учебной части
+              <span class="msg-time">11:21</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Входящее текстовое сообщение "Я" (11:39) -->
+        <div class="msg-row">
+          <div class="sender-mini-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+          <div class="bubble bubble-in" style="min-width: 56%;">
+            <div class="bubble-header">
+              <span class="sender-name">~ 🇩🇪</span>
+              <span class="sender-phone">+7 705 440 7963</span>
+            </div>
+            <div class="bubble-text">
+              Я
+              <span class="msg-time">11:39</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Исходящее фото "Фотосинтез" (12:30) -->
+        <div class="msg-row out">
+          <div class="forward-circle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/>
+            </svg>
+          </div>
+          <div class="bubble bubble-out" style="width: 78%; padding: 4px;">
+            <div class="photo-card photo-slide" style="margin:0;">
+              <div class="slide-monitor">
+                <div class="slide-title">Фотосинтез</div>
+                <table class="slide-table">
+                  <tr><th>фаза</th><th>световая</th><th>темновая</th></tr>
+                  <tr><td>место</td><td>в хлоропластах на мембранах тилакоидов</td><td>в строме хлоропластов</td></tr>
+                  <tr><td>продукты</td><td>H₂O, АДФ, хлорофилл</td><td>CO₂, АТФ, НАДФ·H₂</td></tr>
+                  <tr><td>суть</td><td>фотолиз воды, фосфорилирование</td><td>карбоксилирование, дефосфорилирование</td></tr>
+                  <tr><td>итог</td><td>O₂, АТФ, НАДФ·H₂</td><td>C₆H₁₂O₆</td></tr>
+                </table>
+              </div>
+              <div class="slide-lg">LG</div>
+              <span class="msg-time-overlay">
+                12:30
+                <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l3 3 7-7"/><path d="M7 9.5l3 3 7-7"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Входящее фото "Строение хлоропласта" (12:31) -->
+        <div class="msg-row">
+          <div class="sender-mini-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+          <div class="bubble bubble-in" style="width: 78%; padding: 6px 4px 4px;">
+            <div class="bubble-header" style="padding: 0 6px;">
+              <span class="sender-name">~ 🇩🇪</span>
+              <span class="sender-phone">+7 705 440 7963</span>
+            </div>
+            <div class="photo-card photo-chloroplast" style="margin:0;">
+              <div class="chloro-title">Строение хлоропласта</div>
+              <div class="chloro-labels">
+                <span>Внутренняя<br>мембрана</span>
+                <span>Тилакоид</span>
+              </div>
+              <div class="chloro-diagram">
+                <div class="granum"></div>
+                <div class="granum" style="height:28px;"></div>
+                <div class="granum" style="height:40px;"></div>
+              </div>
+              <div class="chloro-labels" style="margin-top:6px;">
+                <span>Грана</span>
+                <span>Ламелла</span>
+              </div>
+              <span class="msg-time-overlay">12:31</span>
+            </div>
+          </div>
+          <div class="forward-circle" style="align-self:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="input-pill">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+          <span class="input-placeholder">Сообщение</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate(-45deg);">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
+        <button class="mic-btn" aria-label="Голосовое сообщение">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== ЭКРАН 3: ИНФОРМАЦИЯ О ГРУППЕ ==================== -->
+    <div class="screen screen-info" id="screenInfo">
+      <div class="info-topbar">
+        <div class="info-topbar-left">
+          <button class="back-btn" id="backToChat" aria-label="Назад">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <div class="info-compact-head" id="infoCompactHead">
+            <div class="avatar avatar-gtm gtm-avatar-slot" style="width:36px;height:36px;"></div>
+            <div class="info-compact-title">ГТМ 1 курс</div>
+          </div>
+        </div>
+        <div class="info-topbar-actions">
+          <!-- QR-код -->
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="3" height="3"></rect>
+            <path d="M19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z"></path>
+          </svg>
+          <!-- Меню 3 точки -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="info-scroll" id="infoScroll">
+        <!-- Шапка профиля группы -->
+        <div class="info-hero">
+          <div class="info-avatar-lg avatar-gtm gtm-avatar-slot"></div>
+          <div class="info-title">ГТМ 1 курс</div>
+          <div class="info-subtitle">Группа • 20 участников</div>
+          <div class="info-add-desc">Добавьте описание группы</div>
+
+          <div class="info-actions-row">
+            <div class="info-action-btn">
+              <div class="info-action-circle">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+              </div>
+              <span>Позвонить</span>
+            </div>
+            <div class="info-action-btn">
+              <div class="info-action-circle">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <span>Статус</span>
+            </div>
+            <div class="info-action-btn">
+              <div class="info-action-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+              </div>
+              <span>Поделиться</span>
+            </div>
+            <div class="info-action-btn">
+              <div class="info-action-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+              </div>
+              <span>Поиск</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Вкладки -->
+        <div class="info-tabs" id="infoTabs">
+          <div class="info-tab active" data-target="secParticipants">Участники</div>
+          <div class="info-tab" data-target="secMedia">Медиафайлы</div>
+          <div class="info-tab" data-target="secSettings">Настройки</div>
+        </div>
+
+        <!-- СЕКЦИЯ 1: УЧАСТНИКИ -->
+        <section class="info-section" id="secParticipants">
+          <div class="info-section-head">
+            <span>20 участников</span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </div>
+
+          <div class="info-row">
+            <div class="info-green-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Добавить участников</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-green-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <circle cx="9" cy="10" r="2"></circle>
+                <path d="M15 8h2M15 12h2M7 16h10"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Добавить участников в контакты</div>
+            </div>
+          </div>
+
+          <!-- Вы -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:radial-gradient(circle,#1d4ed8,#090d16);color:#60a5fa;font-style:italic;font-size:18px;">N</div>
+            <div class="info-row-body">
+              <div class="info-row-title">Вы</div>
+              <div class="info-row-sub green">Добавить метку участника</div>
+            </div>
+          </div>
+
+          <!-- Анастасия Александровна -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:linear-gradient(135deg,#f59e0b,#78350f);">АА</div>
+            <div class="info-row-body">
+              <div class="info-row-top">
+                <div class="info-row-title">Анастасия Александровна Ку...</div>
+                <span class="admin-badge">Админ группы</span>
+              </div>
+              <div class="info-row-sub">Анастасия Александровна Пилипенко 🥀</div>
+            </div>
+          </div>
+
+          <!-- Куратор -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:linear-gradient(135deg,#94a3b8,#334155);">К</div>
+            <div class="info-row-body">
+              <div class="info-row-top">
+                <div class="info-row-title">Куратор</div>
+                <span class="admin-badge">Админ группы</span>
+              </div>
+              <div class="info-row-sub">На связи</div>
+            </div>
+          </div>
+
+          <!-- Ермурат -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:linear-gradient(135deg,#111827,#4b5563);">Е</div>
+            <div class="info-row-body">
+              <div class="info-row-title">Ермурат</div>
+            </div>
+          </div>
+
+          <!-- Мансур -->
+          <div class="info-row">
+            <div class="p-avatar avatar-man">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#0f172a">
+                <circle cx="12" cy="8" r="4" fill="#cbd5e1"></circle>
+                <path d="M5 20c0-4 3-7 7-7s7 3 7 7" fill="#1e293b"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Мансур</div>
+            </div>
+          </div>
+
+          <!-- ~ Сайхан исупхаджиев -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:linear-gradient(135deg,#64748b,#1e293b);">С</div>
+            <div class="info-row-body">
+              <div class="info-row-top">
+                <div class="info-row-title">~ Сайхан исупхаджиев</div>
+                <span class="info-phone-right">+7 747 516 1109</span>
+              </div>
+              <div class="info-row-sub">Староста</div>
+            </div>
+          </div>
+
+          <!-- ~ . -->
+          <div class="info-row">
+            <div class="p-avatar" style="background:#0f4c5c;color:#7dd3fc;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-top">
+                <div class="info-row-title">~ .</div>
+                <span class="info-phone-right">+7 705 523 7705</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-green-link">Показать всех (ещё 13)</div>
+          <div class="info-green-link">См. изменения участников</div>
+        </section>
+
+        <!-- СЕКЦИЯ 2: МЕДИАФАЙЛЫ -->
+        <section class="info-section" id="secMedia">
+          <div class="info-section-head" style="margin-bottom:8px;">
+            <span>Медиа, ссылки и документы</span>
+            <span>148 &gt;</span>
+          </div>
+
+          <div class="media-strip">
+            <div class="media-thumb" style="background:linear-gradient(180deg,#d8d1d4,#b6e66c,#d8d1d4);color:#1f2937;font-weight:700;">
+              Строение<br>хлоропласта
+            </div>
+            <div class="media-thumb" style="background:linear-gradient(135deg,#1d4ed8,#93c5fd);color:#fff;font-weight:700;">
+              Фотосинтез<br>(таблица)
+            </div>
+            <div class="media-thumb" style="background:linear-gradient(180deg,#74b92e,#3d9a3e);color:#0b2610;font-weight:800;">
+              avtobys<br>+7 7132<br>52 51 01
+            </div>
+            <div class="media-thumb media-thumb-ny">
+              НОВОГОДНЯЯ<br>АКЦИЯ<br>МИЛОСЕРДИЯ<br>
+              <span style="font-size:7px;color:#fff;">Сбор подарков<br>до 21 декабря</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Управление хранилищем</div>
+              <div class="info-row-sub">67,9 МБ</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- СЕКЦИЯ 3: НАСТРОЙКИ -->
+        <section class="info-section" id="secSettings" style="border-bottom:none;">
+          <div class="info-settings-label">Настройки</div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Уведомления</div>
+              <div class="info-row-sub">Все</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Реакции группы</div>
+            </div>
+            <span style="color:#8696a0;font-size:15px;">✦</span>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Видимость медиа</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Шифрование</div>
+              <div class="info-row-sub">Сообщения и звонки защищены сквозным шифрованием. Подробнее</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"></circle>
+                <polyline points="12 7 12 12 15 14"></polyline>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Исчезающие сообщения</div>
+              <div class="info-row-sub">Выкл.</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Закрытие чата</div>
+              <div class="info-row-sub">Закрыть и скрыть этот чат на данном устройстве.</div>
+            </div>
+            <div class="wa-toggle"></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Чат с ограничениями</div>
+              <div class="info-row-sub">Выкл.</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Транскрибирование</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Перевод сообщений</div>
+            </div>
+            <div class="wa-toggle"></div>
+          </div>
+
+          <div class="info-row" style="margin-top:8px;">
+            <div class="info-green-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+            </div>
+            <div class="info-row-body">
+              <div class="info-row-title">Создать похожую группу</div>
+              <div class="info-row-sub">Начните с участников, которых можно добавлять или удалять.</div>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title">Удалить из Избранного</div></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="8" y1="9" x2="16" y2="9"></line>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="12" y2="17"></line>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title">Добавить в список</div></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title">Экспорт чата</div></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot" style="color:#f15c6d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title red">Очистить чат</div></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot" style="color:#f15c6d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title red">Покинуть группу</div></div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-icon-slot" style="color:#f15c6d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zM17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"></path>
+              </svg>
+            </div>
+            <div class="info-row-body"><div class="info-row-title red">Пожаловаться на группу</div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Положите фото 1000050280.jpg рядом с index.html и переименуйте в avatar.jpg — оно подставится автоматически.
+    // Если файла нет, отобразится встроенная детальная векторная эмблема ГТМ 17.
+    const GROUP_AVATAR_URL = "avatar.jpg";
+
+    const GTM_EMBLEM_SVG = `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="topArc" d="M 38,98 A 62,62 0 0,1 162,98" />
+        </defs>
+        <circle cx="100" cy="100" r="98" fill="#ffffff"/>
+        <!-- Шестерёнка -->
+        <circle cx="100" cy="100" r="82" fill="none" stroke="#0c2640" stroke-width="20" stroke-dasharray="22 14.5" />
+        <circle cx="100" cy="100" r="76" fill="#0c2640"/>
+        <circle cx="100" cy="100" r="69" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Текст по дуге -->
+        <text font-size="8.2" font-weight="800" fill="#0c2640" letter-spacing="0.4">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">ПАВЛОДАРСКИЙ ПОЛИТЕХНИЧЕСКИЙ</textPath>
+        </text>
+        <text x="100" y="54" text-anchor="middle" font-size="7.5" font-weight="800" fill="#0c2640">• ВЫСШИЙ КОЛЛЕДЖ •</text>
+        <!-- Силуэт здания колледжа -->
+        <rect x="52" y="64" width="96" height="14" fill="#1e3a5f"/>
+        <rect x="86" y="59" width="28" height="19" fill="#0c2640"/>
+        <g fill="#e2e8f0">
+          <rect x="58" y="68" width="4" height="6"/><rect x="66" y="68" width="4" height="6"/>
+          <rect x="74" y="68" width="4" height="6"/><rect x="92" y="64" width="4" height="8"/>
+          <rect x="104" y="64" width="4" height="8"/><rect x="122" y="68" width="4" height="6"/>
+          <rect x="130" y="68" width="4" height="6"/><rect x="138" y="68" width="4" height="6"/>
+        </g>
+        <!-- ГТМ 17 -->
+        <line x1="42" y1="81" x2="158" y2="81" stroke="#0c2640" stroke-width="2"/>
+        <text x="100" y="109" text-anchor="middle" font-size="33" font-weight="900" fill="#0c2640" letter-spacing="-0.5">ГТМ 17</text>
+        <line x1="42" y1="115" x2="158" y2="115" stroke="#0c2640" stroke-width="1.5"/>
+        <!-- Подпись специальности -->
+        <text x="100" y="127" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0c2640">ТЕХНОЛОГИЯ</text>
+        <text x="100" y="137" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0c2640">МАШИНОСТРОЕНИЯ</text>
+        <!-- Детали и шестерни снизу -->
+        <circle cx="100" cy="154" r="14" fill="#334155" stroke="#0c2640" stroke-width="2"/>
+        <circle cx="100" cy="154" r="6" fill="#e2e8f0"/>
+        <circle cx="64" cy="152" r="12" fill="#475569"/>
+        <circle cx="136" cy="152" r="10" fill="#1e293b"/>
+        <!-- Золотисто-синяя лента -->
+        <path d="M 38,162 Q 100,192 162,162 L 154,180 Q 100,206 46,180 Z" fill="#0c2640" stroke="#c8a450" stroke-width="2.5"/>
+        <text x="100" y="182" text-anchor="middle" font-size="8.2" font-weight="800" fill="#f8fafc" letter-spacing="0.4">КАЧЕСТВО • ЗНАНИЯ • ПРАКТИКА</text>
+      </svg>`;
+
+    function populateGroupAvatars() {
+      document.querySelectorAll('.gtm-avatar-slot').forEach((slot) => {
+        const img = new Image();
+        img.src = GROUP_AVATAR_URL;
+        img.alt = 'ГТМ 17';
+        img.onload = () => {
+          slot.innerHTML = '';
+          slot.appendChild(img);
+        };
+        img.onerror = () => {
+          slot.innerHTML = GTM_EMBLEM_SVG;
+        };
+        slot.innerHTML = GTM_EMBLEM_SVG;
+      });
+    }
+    populateGroupAvatars();
+
+    // Встроенные векторные заглушки для обновлённых аватарок (1 в 1 по скриншотам)
+    const CUSTOM_AVATAR_FALLBACKS = {
+      notes: `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="notesGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#facc15"/>
+              <stop offset="55%" stop-color="#a16207"/>
+              <stop offset="100%" stop-color="#ec4899"/>
+            </radialGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#notesGlow)"/>
+          <path d="M18 32 L102 88 M102 32 L18 88" stroke="#f472b6" stroke-width="6" opacity="0.45"/>
+          <text x="60" y="25" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff" stroke="#000" stroke-width="1.2">СПАЙК</text>
+          <text x="60" y="40" text-anchor="middle" font-size="14" font-weight="900" fill="#1e3a8a" stroke="#dbeafe" stroke-width="1.2">В ПРАЙМЕ</text>
+          <path d="M36 52 L84 52 L92 66 L82 94 L60 102 L38 94 L28 66 Z" fill="#422006" stroke="#fde047" stroke-width="3.5"/>
+          <circle cx="52" cy="70" r="4" fill="#fef08a"/>
+          <circle cx="68" cy="70" r="4" fill="#fef08a"/>
+          <circle cx="60" cy="79" r="3" fill="#fef08a"/>
+          <text x="60" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" stroke="#000" stroke-width="2">3</text>
+        </svg>`,
+      kz: `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="kzSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00afca"/>
+              <stop offset="80%" stop-color="#009ab2"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#kzSky)"/>
+          <!-- Орнамент слева -->
+          <rect x="8" y="8" width="12" height="104" fill="none" stroke="#fec50c" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="14" cy="24" r="3" fill="#fec50c"/>
+          <circle cx="14" cy="48" r="3" fill="#fec50c"/>
+          <circle cx="14" cy="72" r="3" fill="#fec50c"/>
+          <circle cx="14" cy="96" r="3" fill="#fec50c"/>
+          <!-- Солнце с лучами -->
+          <circle cx="68" cy="54" r="18" fill="#fec50c"/>
+          <circle cx="68" cy="54" r="24" fill="none" stroke="#fec50c" stroke-width="4" stroke-dasharray="3 4"/>
+          <!-- Парящий беркут -->
+          <path d="M40 72 Q55 86 68 82 Q82 86 98 70 Q84 78 68 75 Q52 78 40 72 Z" fill="#fec50c"/>
+        </svg>`,
+      schedule: `
+        <div>8.20 - 9.50</div>
+        <div>10.00 – 11.20</div>
+        <div>11.50 – 13.10</div>
+        <div>13.30 - 14.50</div>
+        <div>15.00 – 16.20</div>
+        <div>16.30 – 17.50</div>`,
+      boys: `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="warmRoom" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef3c7"/>
+              <stop offset="100%" stop-color="#d6b99c"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#warmRoom)"/>
+          <!-- Ёлка слева -->
+          <path d="M18 18 L34 65 L2 65 Z" fill="#2d4a34"/>
+          <path d="M18 38 L38 92 L0 92 Z" fill="#1e3524"/>
+          <!-- Флажки сверху -->
+          <path d="M48 16 Q80 28 112 8" fill="none" stroke="#d97706" stroke-width="2"/>
+          <!-- Мужчина и женщина на фоне -->
+          <circle cx="38" cy="36" r="8" fill="#d4a373"/>
+          <rect x="28" y="45" width="20" height="32" rx="6" fill="#f8fafc"/>
+          <circle cx="54" cy="40" r="7" fill="#e6b89c"/>
+          <rect x="46" y="48" width="16" height="36" rx="6" fill="#c08484"/>
+          <!-- Два парня в белых рубашках -->
+          <circle cx="72" cy="64" r="11" fill="#e6b89c"/>
+          <path d="M62 60 Q72 48 82 60 Z" fill="#3f2e21"/>
+          <rect x="54" y="76" width="36" height="44" rx="10" fill="#ffffff"/>
+          <circle cx="96" cy="58" r="10.5" fill="#d4a373"/>
+          <path d="M86 55 Q96 44 106 55 Z" fill="#2e1f15"/>
+          <rect x="82" y="70" width="34" height="50" rx="10" fill="#f1f5f9"/>
+        </svg>`
+    };
+
+    function populateCustomAvatars() {
+      document.querySelectorAll('.avatar-custom').forEach((slot) => {
+        const key = slot.dataset.fallback;
+        const url = slot.dataset.avatar;
+        const fallbackHtml = CUSTOM_AVATAR_FALLBACKS[key] || '';
+        slot.innerHTML = fallbackHtml;
+        if (!url) return;
+        const img = new Image();
+        img.src = url;
+        img.alt = key;
+        img.onload = () => {
+          slot.innerHTML = '';
+          slot.appendChild(img);
+        };
+      });
+    }
+    populateCustomAvatars();
+
+    const screenList = document.getElementById('screenList');
+    const screenChat = document.getElementById('screenChat');
+    const screenInfo = document.getElementById('screenInfo');
+    const openGtmChat = document.getElementById('openGtmChat');
+    const backToList = document.getElementById('backToList');
+    const openInfoFromAvatar = document.getElementById('openInfoFromAvatar');
+    const openInfoFromTitle = document.getElementById('openInfoFromTitle');
+    const backToChat = document.getElementById('backToChat');
+    const messagesArea = document.getElementById('messagesArea');
+    const infoScroll = document.getElementById('infoScroll');
+    const infoCompactHead = document.getElementById('infoCompactHead');
+    const infoTabs = document.querySelectorAll('.info-tab');
+
+    // Открытие чата "ГТМ 1 курс"
+    openGtmChat.addEventListener('click', () => {
+      screenList.classList.add('pushed');
+      screenChat.classList.add('open');
+      messagesArea.scrollTop = messagesArea.scrollHeight;
+    });
+
+    // Возврат к списку чатов
+    backToList.addEventListener('click', () => {
+      screenChat.classList.remove('open');
+      screenList.classList.remove('pushed');
+    });
+
+    // Открытие информации о группе
+    function openGroupInfo() {
+      screenChat.classList.add('pushed');
+      screenInfo.classList.add('open');
+      infoScroll.scrollTop = 0;
+    }
+    openInfoFromAvatar.addEventListener('click', openGroupInfo);
+    openInfoFromTitle.addEventListener('click', openGroupInfo);
+
+    // Возврат в чат из информации о группе
+    backToChat.addEventListener('click', () => {
+      screenInfo.classList.remove('open');
+      screenChat.classList.remove('pushed');
+    });
+
+    // Показ компактного заголовка при прокрутке
+    infoScroll.addEventListener('scroll', () => {
+      if (infoScroll.scrollTop > 165) {
+        infoCompactHead.classList.add('visible');
+      } else {
+        infoCompactHead.classList.remove('visible');
+      }
+    });
+
+    // Плавный переход по вкладкам (Участники / Медиафайлы / Настройки)
+    infoTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        infoTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) {
+          infoScroll.scrollTo({
+            top: target.offsetTop - 52,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
